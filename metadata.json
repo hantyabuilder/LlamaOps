@@ -1,0 +1,6 @@
+{
+  "name": "LlamaOps Console",
+  "description": "Configure, inspect, and deploy a NUMA-aware self-hosted llama.cpp OpenAI-compatible inference server for multi-socket Linux servers or CUDA GPUs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

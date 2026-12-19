@@ -1,0 +1,37 @@
+[Unit]
+Description=Local AI Inference Server (llama.cpp OpenAI-Compatible API)
+Documentation=https://github.com/ggml-org/llama.cpp
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=llama
+Group=llama
+WorkingDirectory=/opt/local-ai
+EnvironmentFile=/opt/local-ai/.env.server
+Environment=LLAMA_FOREGROUND=0
+ExecStart=/opt/local-ai/scripts/start_server.sh
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=300
+TimeoutStopSec=30
+
+# Required for --mlock to pin large GGUF models into 160 GB RAM without swapping
+LimitMEMLOCK=infinity
+LimitNOFILE=65536
+TasksMax=4096
+
+# Hardening defaults (adjust paths if storing models elsewhere)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/local-ai/logs /opt/local-ai/models
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=llama-server
+
+[Install]
+WantedBy=multi-user.target
